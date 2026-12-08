@@ -5,188 +5,451 @@
       "id": "C001",
       "name": "Virus",
       "category": "Malware Threats",
-      "description": "A virus is a harmful program that attaches itself to files or other programs and spreads when they are opened or used.",
+      "description": "A virus is malicious software that attaches itself to files or programs and spreads when an infected file or program is executed.",
       "attributes": {
         "type": "malware",
-        "propagation": "its_through_infected_files",
-        "target": "files_programs",
-        "behavior": "infecting_and_changing_files"
+        "channel": "infected_files_or_programs",
+        "target": "files_and_programs",
+        "behavior": "replicates_by_attaching_to_host_files"
       },
       "indicators": [
-        "files_changing_on_their_own",
-        "programs_behaving_strangely",
-        "unknown_files_or_code"
+        "unexpected_file_modifications",
+        "unusual_system_slowdowns",
+        "security_software_detects_infected_files"
       ],
-      "related_threats": []
+      "related_threats": ["C002", "C003", "C005"]
+    },
+    {
+      "id": "C002",
+      "name": "Worm",
+      "category": "Malware Threats",
+      "description": "A worm is malicious software that can independently replicate and spread across systems or networks without attaching to a host file.",
+      "attributes": {
+        "type": "malware",
+        "channel": "network_connections_and_vulnerable_services",
+        "target": "computers_and_networks",
+        "behavior": "self_replicates_and_spreads_automatically"
+      },
+      "indicators": [
+        "unusual_network_traffic",
+        "rapid_increase_in_network_activity",
+        "multiple_devices_show_similar_suspicious_behavior"
+      ],
+      "related_threats": ["C001", "C004", "C012"]
+    },
+    {
+      "id": "C003",
+      "name": "Trojan Horse",
+      "category": "Malware Threats",
+      "description": "A Trojan horse is malicious software disguised as legitimate or useful software to trick users into installing or executing it.",
+      "attributes": {
+        "type": "malware",
+        "channel": "deceptive_software_downloads",
+        "target": "user_devices_and_data",
+        "behavior": "disguises_malicious_activity_as_legitimate_software"
+      },
+      "indicators": [
+        "unexpected_program_installations",
+        "unknown_processes_running",
+        "unusual_outbound_connections"
+      ],
+      "related_threats": ["C001", "C005", "C006"]
     },
     {
       "id": "C004",
       "name": "Ransomware",
       "category": "Malware Threats",
-      "description": "Ransomware is a harmful program that locks files or makes them unreadable and asks the user to pay money to get them back.",
+      "description": "Ransomware is malicious software that encrypts or blocks access to data and demands payment in exchange for restoring access.",
       "attributes": {
         "type": "malware",
-        "propagation": "its_through_different_methods",
-        "target": "files_computers",
-        "behavior": "locking_files_and_asking_for_money"
+        "channel": "malicious_attachments_downloads_or_exploits",
+        "target": "files_and_computer_systems",
+        "behavior": "encrypts_or_locks_data_and_demands_ransom"
       },
       "indicators": [
-        "files_locked_or_encrypted",
-        "message_asking_for_money",
-        "files_no_longer_opening"
+        "files_become_inaccessible",
+        "unexpected_ransom_messages",
+        "file_extensions_change_unexpectedly"
       ],
-      "related_threats": []
+      "related_threats": ["C001", "C002", "C003"]
+    },
+    {
+      "id": "C005",
+      "name": "Spyware",
+      "category": "Malware Threats",
+      "description": "Spyware is malicious software that secretly monitors user activity and collects information without appropriate permission.",
+      "attributes": {
+        "type": "malware",
+        "channel": "deceptive_downloads_or_software_exploitation",
+        "target": "personal_information_and_user_activity",
+        "behavior": "secretly_monitors_and_collects_information"
+      },
+      "indicators": [
+        "unexpected_data_usage",
+        "unknown_apps_or_processes",
+        "unusual_access_to_sensitive_information"
+      ],
+      "related_threats": ["C003", "C001", "C018"]
     },
     {
       "id": "C006",
       "name": "Phishing",
       "category": "Social engineering threats",
-      "description": "Phishing happens when someone sends fake emails or messages to trick people into giving away their passwords or other personal details.",
+      "description": "Phishing is a social engineering attack in which an attacker impersonates a trusted organization or person to trick users into revealing information or taking harmful actions.",
       "attributes": {
         "type": "social_engineering",
-        "channel": "emails_and_online_messages",
-        "target": "people_and_organizations",
-        "behavior": "tricking_people_into_sharing_login_details"
+        "channel": "deceptive_emails_or_websites",
+        "target": "login_credentials_and_personal_information",
+        "behavior": "impersonates_trusted_sources_to_deceive_users"
       },
       "indicators": [
-        "links_that_look_suspicious",
-        "fake_websites_that_ask_for_passwords",
-        "messages_saying_act_quickly",
-        "messages_asking_for_private_details"
+        "suspicious_email_links",
+        "requests_for_passwords_or_sensitive_information",
+        "messages_with_unusual_sender_addresses"
       ],
-      "related_threats": []
+      "related_threats": ["C007", "C008", "C009"]
+    },
+    {
+      "id": "C007",
+      "name": "Spear Phishing",
+      "category": "Social engineering threats",
+      "description": "Spear phishing is a targeted phishing attack that uses personalized information to deceive a specific person or organization.",
+      "attributes": {
+        "type": "social_engineering",
+        "channel": "personalized_emails_or_messages",
+        "target": "specific_individuals_or_organizations",
+        "behavior": "uses_target_specific_information_to_build_trust"
+      },
+      "indicators": [
+        "unexpected_personalized_requests",
+        "messages_referencing_private_or_work_information",
+        "requests_for_sensitive_actions"
+      ],
+      "related_threats": ["C006", "C010", "C018"]
+    },
+    {
+      "id": "C008",
+      "name": "Smishing",
+      "category": "Social engineering threats",
+      "description": "Smishing is a phishing attack conducted through SMS or other text messages to trick users into sharing information or visiting malicious websites.",
+      "attributes": {
+        "type": "social_engineering",
+        "channel": "fraudulent_text_messages",
+        "target": "mobile_users_and_personal_information",
+        "behavior": "uses_deceptive_messages_to_trigger_harmful_actions"
+      },
+      "indicators": [
+        "unexpected_text_messages_with_links",
+        "messages_claiming_urgent_account_problems",
+        "requests_for_personal_or_payment_information"
+      ],
+      "related_threats": ["C006", "C009", "C007"]
     },
     {
       "id": "C009",
       "name": "Vishing",
       "category": "Social engineering threats",
-      "description": "Vishing is a scam where someone makes a fake phone call and pretends to be a trusted person to get private information.",
+      "description": "Vishing is a social engineering attack that uses phone calls or voice communication to impersonate trusted people or organizations.",
       "attributes": {
         "type": "social_engineering",
-        "channel": "phone_calls",
-        "target": "people_and_organizations",
-        "behavior": "tricking_people_through_phone_calls"
+        "channel": "fraudulent_phone_calls_or_voice_messages",
+        "target": "personal_information_and_financial_accounts",
+        "behavior": "uses_voice_impersonation_and_urgency_to_deceive"
       },
       "indicators": [
-        "strange_or_unexpected_phone_calls",
-        "someone_asking_for_passwords",
-        "someone_asking_for_bank_details",
-        "caller_pretending_to_be_someone_else"
+        "unexpected_calls_requesting_sensitive_information",
+        "callers_claiming_to_represent_trusted_organizations",
+        "pressure_to_share_codes_or_make_payments"
       ],
-      "related_threats": []
+      "related_threats": ["C006", "C008", "C010"]
+    },
+    {
+      "id": "C010",
+      "name": "Pretexting",
+      "category": "Social engineering threats",
+      "description": "Pretexting is a social engineering technique in which an attacker invents a believable situation or identity to persuade someone to disclose information or perform an action.",
+      "attributes": {
+        "type": "social_engineering",
+        "channel": "deceptive_communication_and_false_identities",
+        "target": "employees_and_personal_information",
+        "behavior": "creates_false_scenarios_to_gain_trust"
+      },
+      "indicators": [
+        "unusual_requests_from_unverified_people",
+        "claims_of_authority_without_verification",
+        "requests_that_bypass_normal_procedures"
+      ],
+      "related_threats": ["C007", "C009", "C018"]
     },
     {
       "id": "C011",
       "name": "Denial of Service (DoS)",
       "category": "Network and service threats",
-      "description": "A DoS attack happens when someone sends too much traffic to a server, making a website or online service stop working properly.",
+      "description": "A Denial of Service attack attempts to make a service unavailable by overwhelming it or exhausting its resources.",
       "attributes": {
         "type": "network_attack",
-        "channel": "internet_traffic",
+        "channel": "excessive_requests_to_a_service",
         "target": "servers_and_online_services",
-        "behavior": "making_a_service_stop_working"
+        "behavior": "exhausts_service_resources_to_reduce_availability"
       },
       "indicators": [
-        "website_or_service_not_loading",
-        "too_much_internet_traffic",
-        "server_working_too_slow_or_stopping"
+        "unusually_high_request_volume",
+        "service_slowdowns_or_unavailability",
+        "resource_usage_spikes"
       ],
-      "related_threats": [
-        "C012"
-      ]
+      "related_threats": ["C012", "C013", "C014"]
     },
     {
       "id": "C012",
       "name": "Distributed Denial of Service (DDoS)",
       "category": "Network and service threats",
-      "description": "A DDoS attack happens when many devices send too much traffic to the same server, making it difficult for people to use the service.",
+      "description": "A Distributed Denial of Service attack uses multiple systems or devices to overwhelm a target service with traffic or requests.",
       "attributes": {
         "type": "network_attack",
-        "channel": "traffic_from_many_devices",
-        "target": "servers_and_online_services",
-        "behavior": "stopping_services_with_traffic_from_many_devices"
+        "channel": "traffic_from_multiple_sources",
+        "target": "servers_and_network_services",
+        "behavior": "overwhelms_target_using_distributed_traffic"
       },
       "indicators": [
-        "website_or_service_not_loading",
-        "traffic_coming_from_many_devices",
-        "too_much_internet_traffic",
-        "server_working_too_slow_or_stopping"
+        "large_volumes_of_incoming_traffic",
+        "requests_from_many_sources",
+        "service_unavailability_during_traffic_spikes"
       ],
-      "related_threats": [
-        "C011"
-      ]
+      "related_threats": ["C011", "C002", "C014"]
+    },
+    {
+      "id": "C013",
+      "name": "Man-in-the-Middle",
+      "category": "Network and service threats",
+      "description": "A Man-in-the-Middle attack occurs when an attacker secretly intercepts or alters communication between two parties.",
+      "attributes": {
+        "type": "network_attack",
+        "channel": "intercepted_network_communication",
+        "target": "data_transmitted_between_parties",
+        "behavior": "intercepts_or_modifies_communication"
+      },
+      "indicators": [
+        "unexpected_certificate_warnings",
+        "untrusted_network_connections",
+        "unexpected_changes_to_transmitted_data"
+      ],
+      "related_threats": ["C014", "C011", "C006"]
+    },
+    {
+      "id": "C014",
+      "name": "DNS Spoofing",
+      "category": "Network and service threats",
+      "description": "DNS spoofing is an attack in which false Domain Name System information redirects users to an unintended or malicious destination.",
+      "attributes": {
+        "type": "network_attack",
+        "channel": "manipulated_dns_responses",
+        "target": "domain_name_resolution",
+        "behavior": "redirects_domain_requests_to_false_destinations"
+      },
+      "indicators": [
+        "unexpected_website_redirects",
+        "domain_resolves_to_unexpected_addresses",
+        "certificate_or_website_identity_warnings"
+      ],
+      "related_threats": ["C013", "C011", "C012"]
+    },
+    {
+      "id": "C015",
+      "name": "Unauthorized Network Scanning",
+      "category": "Network and service threats",
+      "description": "Unauthorized network scanning is the probing of systems or network services without permission to discover hosts, ports, or potential weaknesses.",
+      "attributes": {
+        "type": "network_reconnaissance",
+        "channel": "network_probes_and_connection_attempts",
+        "target": "network_hosts_and_open_services",
+        "behavior": "discovers_network_devices_and_exposed_services"
+      },
+      "indicators": [
+        "repeated_connection_attempts_to_many_ports",
+        "unexpected_network_probe_activity",
+        "logs_showing_repeated_host_discovery"
+      ],
+      "related_threats": ["C011", "C012", "C023"]
     },
     {
       "id": "C016",
       "name": "Brute Force",
       "category": "Account and data threats",
-      "description": "A brute force attack happens when someone keeps trying different passwords until they find the right one.",
+      "description": "A brute-force attack repeatedly attempts different password or credential combinations to gain unauthorized access to an account or system.",
       "attributes": {
-        "type": "password_attack",
-        "channel": "login_page_or_system",
-        "target": "user_accounts",
-        "behavior": "trying_many_different_passwords"
+        "type": "credential_attack",
+        "channel": "repeated_authentication_attempts",
+        "target": "user_accounts_and_login_systems",
+        "behavior": "tries_many_credential_combinations"
       },
       "indicators": [
-        "too_many_failed_login_attempts",
-        "someone_trying_many_passwords",
-        "user_account_getting_locked"
+        "many_failed_login_attempts",
+        "repeated_authentication_requests",
+        "account_lockout_events"
       ],
-      "related_threats": []
+      "related_threats": ["C017", "C018", "C006"]
+    },
+    {
+      "id": "C017",
+      "name": "Credential Stuffing",
+      "category": "Account and data threats",
+      "description": "Credential stuffing uses previously exposed username and password combinations to attempt access to other accounts.",
+      "attributes": {
+        "type": "credential_attack",
+        "channel": "automated_login_attempts_using_exposed_credentials",
+        "target": "online_user_accounts",
+        "behavior": "reuses_stolen_username_and_password_pairs"
+      },
+      "indicators": [
+        "login_attempts_from_unusual_locations",
+        "multiple_accounts_accessed_with_suspicious_patterns",
+        "authentication_attempts_using_known_exposed_credentials"
+      ],
+      "related_threats": ["C016", "C018", "C020"]
+    },
+    {
+      "id": "C018",
+      "name": "Account Takeover",
+      "category": "Account and data threats",
+      "description": "Account takeover occurs when an unauthorized person gains control of another user's account.",
+      "attributes": {
+        "type": "account_compromise",
+        "channel": "stolen_credentials_or_session_access",
+        "target": "user_accounts",
+        "behavior": "gains_unauthorized_control_of_accounts"
+      },
+      "indicators": [
+        "unexpected_password_or_email_changes",
+        "logins_from_unrecognized_devices",
+        "account_activity_not_performed_by_the_owner"
+      ],
+      "related_threats": ["C016", "C017", "C006"]
+    },
+    {
+      "id": "C019",
+      "name": "Data Breach",
+      "category": "Account and data threats",
+      "description": "A data breach is an incident in which sensitive, confidential, or protected information is accessed, disclosed, or exposed without authorization.",
+      "attributes": {
+        "type": "data_security_incident",
+        "channel": "unauthorized_access_or_disclosure",
+        "target": "confidential_and_personal_data",
+        "behavior": "exposes_information_to_unauthorized_parties"
+      },
+      "indicators": [
+        "unexpected_data_access_or_exports",
+        "reports_of_exposed_sensitive_information",
+        "unusual_access_to_large_data_collections"
+      ],
+      "related_threats": ["C020", "C018", "C005"]
     },
     {
       "id": "C020",
       "name": "Insider Threat",
       "category": "Account and data threats",
-      "description": "An insider threat happens when someone who already has access to an organization uses it in the wrong way or shares information without permission.",
+      "description": "An insider threat involves a person with authorized access who intentionally or unintentionally causes harm to an organization's systems or information.",
       "attributes": {
-        "type": "internal_security_threat",
-        "channel": "access_inside_an_organization",
-        "target": "company_files_and_systems",
-        "behavior": "using_access_in_the_wrong_way"
+        "type": "organizational_security_threat",
+        "channel": "misuse_of_authorized_access",
+        "target": "organizational_systems_and_data",
+        "behavior": "uses_legitimate_access_in_a_harmful_or_unsafe_way"
       },
       "indicators": [
-        "opening_files_without_a_good_reason",
-        "sharing_company_information_without_permission",
-        "unusual_activity_from_an_employee"
+        "unusual_access_to_sensitive_resources",
+        "unexpected_data_transfers",
+        "activity_outside_normal_role_responsibilities"
       ],
-      "related_threats": []
+      "related_threats": ["C019", "C018", "C017"]
     },
     {
       "id": "C021",
       "name": "SQL Injection",
       "category": "Application and security threats",
-      "description": "SQL Injection happens when someone enters harmful SQL commands into a website or application to access or change information in its database.",
+      "description": "SQL injection is an application vulnerability attack in which untrusted input changes the structure or behavior of a database query.",
       "attributes": {
         "type": "application_attack",
-        "channel": "website_forms_and_input_fields",
-        "target": "database",
-        "behavior": "changing_database_commands"
+        "channel": "malicious_input_to_database_queries",
+        "target": "database_driven_applications",
+        "behavior": "alters_database_query_execution"
       },
       "indicators": [
-        "strange_sql_commands_in_input_fields",
-        "unexpected_database_activity",
-        "someone_accessing_database_information_without_permission"
+        "unexpected_database_errors",
+        "suspicious_input_in_application_logs",
+        "unusual_database_queries"
       ],
-      "related_threats": []
+      "related_threats": ["C022", "C023", "C024"]
     },
     {
       "id": "C022",
       "name": "Cross-Site Scripting (XSS)",
       "category": "Application and security threats",
-      "description": "XSS happens when someone adds harmful scripts to a website, which can then run in the browsers of people visiting that website.",
+      "description": "Cross-Site Scripting is a web application vulnerability that allows untrusted scripts to execute in another user's browser.",
       "attributes": {
         "type": "application_attack",
-        "channel": "website_pages_and_content",
-        "target": "people_using_the_website",
-        "behavior": "adding_scripts_that_should_not_be_there"
+        "channel": "untrusted_web_content",
+        "target": "web_application_users_and_browsers",
+        "behavior": "causes_untrusted_scripts_to_execute_in_browsers"
       },
       "indicators": [
-        "unexpected_scripts_running_on_web_pages",
-        "browser_behaving_strangely",
-        "strange_html_or_javascript_in_website_inputs"
+        "unexpected_script_execution",
+        "suspicious_user_supplied_content",
+        "browser_behavior_changes_after_viewing_content"
       ],
-      "related_threats": []
+      "related_threats": ["C021", "C023", "C024"]
+    },
+    {
+      "id": "C023",
+      "name": "Broken Access Control",
+      "category": "Application and security threats",
+      "description": "Broken access control occurs when an application does not properly enforce restrictions on what authenticated users are allowed to access or modify.",
+      "attributes": {
+        "type": "application_security_vulnerability",
+        "channel": "insufficient_authorization_checks",
+        "target": "protected_application_resources",
+        "behavior": "allows_actions_or_access_beyond_user_permissions"
+      },
+      "indicators": [
+        "users_accessing_other_users_data",
+        "unauthorized_actions_succeed",
+        "restricted_resources_available_to_unpermitted_accounts"
+      ],
+      "related_threats": ["C021", "C022", "C024"]
+    },
+    {
+      "id": "C024",
+      "name": "Security Misconfiguration",
+      "category": "Application and security threats",
+      "description": "Security misconfiguration occurs when systems, applications, or services have insecure settings that expose them to potential attacks.",
+      "attributes": {
+        "type": "security_weakness",
+        "channel": "insecure_system_or_application_settings",
+        "target": "servers_applications_and_cloud_services",
+        "behavior": "exposes_resources_through_unsafe_configuration"
+      },
+      "indicators": [
+        "default_credentials_still_enabled",
+        "unnecessary_services_or_ports_exposed",
+        "sensitive_information_in_error_messages"
+      ],
+      "related_threats": ["C021", "C022", "C023"]
+    },
+    {
+      "id": "C025",
+      "name": "Supply Chain Attack",
+      "category": "Application and security threats",
+      "description": "A supply chain attack compromises software, hardware, or service providers to affect the organizations or users that depend on them.",
+      "attributes": {
+        "type": "supply_chain_attack",
+        "channel": "compromised_third_party_components_or_providers",
+        "target": "software_products_and_dependent_organizations",
+        "behavior": "introduces_compromise_through_trusted_dependencies"
+      },
+      "indicators": [
+        "unexpected_changes_to_software_dependencies",
+        "suspicious_vendor_or_update_activity",
+        "security_alerts_in_third_party_components"
+      ],
+      "related_threats": ["C003", "C024", "C019"]
     }
   ]
 }

@@ -1,3 +1,4 @@
+
 def build_facts(kb):
 
     facts = []
@@ -5,16 +6,19 @@ def build_facts(kb):
 
     for threat in kb["categories"]:
         name = threat["name"]
+        category = threat["category"]
 
+        # Category fact
         facts.append({
             "id": f"F{fact_number:03}",
-            "statement": f"{name} belongs to {threat['group']}.",
+            "statement": f"{name} belongs to {category}.",
             "subject": name,
             "predicate": "belongs_to",
-            "object": threat["group"]
+            "object": category
         })
         fact_number += 1
 
+        # Attribute facts
         for key, value in threat["attributes"].items():
             facts.append({
                 "id": f"F{fact_number:03}",
@@ -25,6 +29,7 @@ def build_facts(kb):
             })
             fact_number += 1
 
+        # Indicator facts
         for indicator in threat["indicators"]:
             facts.append({
                 "id": f"F{fact_number:03}",
